@@ -5,7 +5,6 @@ buildscript {
     ext.kotlin_version = '2.1.0'
     repositories {
         google()
-        jcenter()
         mavenCentral()
     }
 
@@ -35,9 +34,6 @@ android {
         sourceCompatibility JavaVersion.VERSION_21 // java version
         targetCompatibility JavaVersion.VERSION_21 // java version
     }
-    kotlinOptions {
-        jvmTarget = 21 // java version
-    }
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -59,4 +55,10 @@ dependencies {
     // implementation files('libs/signalr-client-sdk-android.jar')
     implementation files('libs/signalr-client-sdk-2.0.0.jar')
     implementation files('libs/signalr-client-sdk-android-2.0.0.jar')
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+    }
 }
